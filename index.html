@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DEEP/FORM — дослідження → інтерфейси</title>
+  <meta name="description" content="Українська студія генеративного дизайну. Дослідження → живі інтерфейси. Один сайт, чотири стилі, анімації без істерики." />
+  <meta name="theme-color" content="#0B0B0C" />
+  <meta property="og:title" content="DEEP/FORM — дослідження → інтерфейси">
+  <meta property="og:description" content="Українська студія генеративного дизайну. Дослідження → живі інтерфейси.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==" />
+  <style>
+    :root{
+      --ink:#0B0B0C; --paper:#F6F7F9; --blue:#2A4D69; --orange:#FF4500;
+      --radius:20px; --container:1280px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:inherit}
+    .container{width:min(100% - 2rem, var(--container));margin-inline:auto}
+    .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:18px;padding:.8rem 1rem;text-decoration:none}
+    .btn--ghost{background:transparent;border:1px solid rgba(0,0,0,.12);color:inherit}
+    header.sticky{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .row{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.8rem 0}
+    nav a{opacity:.8;text-decoration:none;margin-left:1rem} nav a:hover{opacity:1}
+    .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+    .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.25;pointer-events:none}
+    .blob--o{width:42vw;aspect-ratio:1/1;left:-10vw;top:-10vh;background:radial-gradient(circle,var(--orange),transparent 60%)}
+    .blob--b{width:48vw;aspect-ratio:1/1;right:-12vw;bottom:-12vh;background:radial-gradient(circle,var(--blue),transparent 60%)}
+    h1{font:800 clamp(2rem,8vw,4.8rem)/1.04 Manrope,Inter,sans-serif;letter-spacing:-.02em;margin:.2rem 0}
+    .lead{font-size:clamp(1rem,2.2vw,1.25rem);opacity:.85;max-width:42ch}
+    .cta{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+    section{padding:clamp(2.5rem,6vw,5.5rem) 0}
+    section h2{font:800 clamp(1.6rem,4.5vw,3rem)/1.1 Manrope,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 .8rem}
+    #cases{background:
+      radial-gradient(circle at 10% 10%, rgba(42,77,105,.12), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(255,69,0,.12), transparent 40%)}
+    .grid{display:grid;gap:1rem}
+    @media (min-width:640px){ .grid--cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (min-width:992px){ .grid--cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+    .card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:var(--radius);padding:1rem}
+    .form{display:grid;gap:1rem}
+    .col2{display:grid;gap:1rem}
+    @media (min-width:720px){ .col2{grid-template-columns:1fr 1fr} }
+    label span{font-weight:600;margin-bottom:.25rem;display:block}
+    input,textarea{width:100%;border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:.7rem .9rem;background:#fff;font:inherit}
+    input[aria-invalid="true"], textarea[aria-invalid="true"]{border-color:var(--orange)}
+    .help{opacity:.7;font-size:.9rem}
+    footer{border-top:1px solid rgba(0,0,0,.06)}
+    .fade{opacity:0;transform:translateY(8px);transition:opacity .5s ease, transform .5s ease}
+    .fade.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){
+      .fade{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Перейти до контенту</a>
+  <header class="sticky" role="banner">
+    <div class="container row">
+      <a href="/" class="logo" aria-label="DEEP/FORM" style="font-weight:800;letter-spacing:-.02em">DEEP/FORM</a>
+      <nav aria-label="Головна навігація">
+        <a href="#cases">Кейси</a>
+        <a href="#method">Методологія</a>
+        <a href="#research">Ресерч</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <a href="#brief" class="btn">Запустити бриф</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="blob blob--o"></div>
+      <div class="blob blob--b"></div>
+      <div class="container">
+        <h1 class="fade">Дослідження → Інтерфейси</h1>
+        <p class="lead fade">Композиція, колір, текст — під контролем. Один сайт, чотири стилі. Анімації без істерики.</p>
+        <div class="cta fade">
+          <a href="#cases" class="btn">Дивитись кейси</a>
+          <a href="#brief" class="btn btn--ghost">Запустити бриф</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <h2>Кейси</h2>
+        <ul class="grid grid--cards" aria-label="Список кейсів">
+          <li class="card fade"><h3>AI Fashion</h3><p>Генеративна колекція — 1M+ показів.</p></li>
+          <li class="card fade"><h3>Museum Live</h3><p>Імерсивна експозиція — ↑ відвідуваність на 37%.</p></li>
+          <li class="card fade"><h3>Fintech Canvas</h3><p>Складне просто: NPS 72.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="container grid" style="grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start">
+        <div>
+          <h2>Методологія</h2>
+          <div class="fade">
+            <p><b>Композиція:</b> правило третин, шари FG/MG/BG, великий негативний простір.</p>
+            <p><b>Колір:</b> комплементарні пари, контроль насиченості й тону.</p>
+            <p><b>Текст:</b> ключові повідомлення закріплені в центрі або bottom-right.</p>
+          </div>
+        </div>
+        <aside aria-label="Демонстрація" class="card fade" style="aspect-ratio:16/10;display:grid;place-items:center">Lottie / Demo</aside>
+      </div>
+    </section>
+
+    <section id="research" style="background:linear-gradient(180deg,#f7f7fb 0%,#f0f5ff 100%)">
+      <div class="container">
+        <h2>Ресерч</h2>
+        <p class="fade">Палітри, композиції, читабельність, міні-гіди. Без води, тільки практичні нотатки.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container" style="max-width:760px">
+        <h2>Контакт</h2>
+        <form id="contactForm" class="form fade" novalidate>
+          <div class="col2">
+            <label><span>Ім’я</span><input id="name" placeholder="Олена" /></label>
+            <label><span>Email</span><input id="email" placeholder="you@brand.ua" inputmode="email" /></label>
+          </div>
+          <label><span>Повідомлення</span><textarea id="message" rows="5" placeholder="Розкажіть про задачу"></textarea></label>
+          <p class="help">Ми відповімо протягом 24 годин.</p>
+          <button class="btn" type="submit">Надіслати</button>
+          <p id="status" class="help" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row" style="padding:1rem 0">
+      <p>© <span id="y"></span> DEEP/FORM</p>
+      <a href="mailto:hello@deepform.ua" style="opacity:.8;text-decoration:none">hello@deepform.ua</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }
+    },{threshold:.12});
+    document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+    function markInvalid(el, isBad){ el.setAttribute('aria-invalid', isBad ? 'true':'false'); }
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const n = document.getElementById('name');
+      const m = document.getElementById('message');
+      const em = document.getElementById('email');
+      let ok = true;
+      markInvalid(n, n.value.trim().length < 2);         ok = ok && n.value.trim().length >= 2;
+      const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+      markInvalid(em, !validEmail);                       ok = ok && validEmail;
+      markInvalid(m, m.value.trim().length < 10);         ok = ok && m.value.trim().length >= 10;
+      const s = document.getElementById('status');
+      if(!ok){ s.textContent = 'Перевірте поля: ім’я ≥2 символи, валідний email, повідомлення ≥10 символів.'; return; }
+      s.textContent = 'Дякуємо! Ми з вами на зв’язку.';
+      e.target.reset();
+    }, { passive: false });
+  </script>
+</body>
+</html>
